@@ -1231,5 +1231,41 @@
 
     loadState();
   </script>
+  <!-- ... reszta HTML-a ... -->
+
+  <div id="quiz-status"></div>
+
+  <script>
+    const DB_VERSION = "2026-12-19-1";
+    let questions = []; // tu trafią pytania z pliku
+
+    async function loadQuizDb() {
+      const statusEl = document.getElementById("quiz-status");
+      try {
+        const res = await fetch(`./baza_pytan.json?v=${encodeURIComponent(DB_VERSION)}`, {
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          throw new Error("Pusta lub błędna baza.");
+        }
+        statusEl.textContent = "";
+        return data;
+      } catch (err) {
+        statusEl.textContent = `Błąd ładowania bazy: ${err.message}`;
+        return [];
+      }
+    }
+
+    // Start aplikacji dopiero po pobraniu JSON-a
+    document.addEventListener("DOMContentLoaded", async () => {
+      questions = await loadQuizDb();
+      if (questions.length > 0 && typeof renderQuestion === "function") {
+        renderQuestion(); // podmień na swoją funkcję startową
+      }
+    });
+  </script>
+</body>
 </body>
 </html>
