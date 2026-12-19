@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trener Quizu Piłkarskiego — Podpowiedzi i Motywy</title>
+  <style>
+    :root {
+      --bg: #07130e;
+      --bg-grad: radial-gradient(circle at top, #102b1f 0%, #07130e 65%);
+      --surface: rgba(16, 37, 28, 0.92);
+      --input-bg: #091812;
+      --text: #f3f7f5;
+      --heading: #ecfdf5;
+      --muted: #9ab3a6;
+      --accent: #34d399;
+      --accent-dark: #062e20;
+      --accent-hover: #10b981;
+      --btn-sec-bg: #173327;
+      --btn-sec-hover: #204736;
+      --danger: #f87171;
+      --danger-text: #fca5a5;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --danger-bg-hover: rgba(248, 113, 113, 0.24);
+      --success-text: #6ee7b7;
+      --warning-text: #fde68a;
+      --hint-bg: rgba(251, 191, 36, 0.14);
+      --hint-border: rgba(251, 191, 36, 0.45);
+      --pill-cat-bg: rgba(52, 211, 153, 0.15);
+      --pill-diff-bg: rgba(251, 191, 36, 0.15);
+      --option-correct-bg: rgba(52, 211, 153, 0.22);
+      --option-correct-text: #d1fae5;
+      --option-wrong-bg: rgba(248, 113, 113, 0.2);
+      --option-wrong-text: #fecaca;
+      --feedback-bg: rgba(9, 24, 18, 0.9);
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      --border: rgba(52, 211, 153, 0.18);
+      --radius: 14px;
+    }
+
+    body.light-theme {
+      --bg: #f1f7f4;
+      --bg-grad: radial-gradient(circle at top, #dcf2e7 0%, #f1f7f4 68%);
+      --surface: rgba(255, 255, 255, 0.96);
+      --input-bg: #f8fbf9;
+      --text: #0f241b;
+      --heading: #092016;
+      --muted: #4b6b5c;
+      --accent: #059669;
+      --accent-dark: #ffffff;
+      --accent-hover: #047857;
+      --btn-sec-bg: #e6f2ec;
+      --btn-sec-hover: #d4e8de;
+      --danger: #dc2626;
+      --danger-text: #b91c1c;
+      --danger-bg: rgba(220, 38, 38, 0.1);
+      --danger-bg-hover: rgba(220, 38, 38, 0.18);
+      --success-text: #047857;
+      --warning-text: #b45309;
+      --hint-bg: rgba(217, 119, 6, 0.12);
+      --hint-border: rgba(217, 119, 6, 0.4);
+      --pill-cat-bg: rgba(5, 150, 105, 0.14);
+      --pill-diff-bg: rgba(217, 119, 6, 0.14);
+      --option-correct-bg: rgba(5, 150, 105, 0.16);
+      --option-correct-text: #064e3b;
+      --option-wrong-bg: rgba(220, 38, 38, 0.14);
+      --option-wrong-text: #991b1b;
+      --feedback-bg: #f3f9f6;
+      --shadow: 0 10px 24px rgba(15, 36, 27, 0.08);
+      --border: rgba(5, 150, 105, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 14px 64px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+
+    header h1 span {
+      color: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-pool {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge-pool strong {
+      color: var(--text);
+    }
+
+    .theme-toggle-btn {
+      background: var(--btn-sec-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--btn-sec-hover);
+      border-color: var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      margin-bottom: 14px;
+      color: var(--heading);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    select, input[type="number"], input[type="text"], textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 170px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--btn-sec-hover);
+    }
+
+    .btn-hint {
+      background: var(--hint-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--hint-border);
+      padding: 7px 13px;
+      font-size: 0.86rem;
+      border-radius: 9px;
+    }
+
+    .btn-hint:hover:not(:disabled) {
+      background: var(--pill-diff-bg);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-bg-hover);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-bg-hover);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-cat {
+      background: var(--pill-cat-bg);
+      color: var(--success-text);
+    }
+
+    .pill-diff {
+      background: var(--pill-diff-bg);
+      color: var(--warning-text);
+    }
+
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+
+    .timer-box.urgent {
+      color: var(--danger-text);
+      border-color: var(--danger);
+    }
+
+    .question-text {
+      font-size: 1.16rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hint-banner {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--hint-bg);
+      border: 1px solid var(--hint-border);
+      color: var(--warning-text);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.97rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--pill-cat-bg);
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.35;
+      text-decoration: line-through;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+
+    .option-btn.correct {
+      background: var(--option-correct-bg);
+      border-color: var(--accent);
+      color: var(--option-correct-text);
+      font-weight: 700;
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    .option-btn.wrong {
+      background: var(--option-wrong-bg);
+      border-color: var(--danger);
+      color: var(--option-wrong-text);
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    .open-answer-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .open-answer-row input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      background: var(--feedback-bg);
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--danger);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 20px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .score-hero .big-num {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .mistake-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mistake-item p {
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .msg-status {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏟️ Trener <span>Quizu Piłkarskiego</span></h1>
+      <div class="header-right">
+        <div class="badge-pool">Baza pytań: <strong id="total-count">0</strong> | Do powtórki: <strong id="wrong-count">0</strong></div>
+        <button type="button" class="theme-toggle-btn" id="btn-toggle-theme" aria-label="Zmień motyw">☀️ Dzień na murawie</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="setup">1. Start i konfiguracja</button>
+      <button class="tab-btn" data-tab="import">2. Wklej / Zarządzaj JSON</button>
+      <button class="tab-btn" data-tab="stats">3. Statystyki kategorii</button>
+    </div>
+
+    <section id="tab-setup" class="card">
+      <h2>Ustawienia rundy treningowej</h2>
+      <div class="grid-2">
+        <div>
+          <label for="filter-category">Rozgrywki / Kategoria</label>
+          <select id="filter-category">
+            <option value="ALL">Wszystkie kategorie</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-difficulty">Poziom trudności</label>
+          <select id="filter-difficulty">
+            <option value="ALL">Wszystkie poziomy</option>
+            <option value="sredni">Średni</option>
+            <option value="trudny">Trudny</option>
+            <option value="ekspercki">Ekspercki</option>
+          </select>
+        </div>
+        <div>
+          <label for="question-limit">Liczba pytań w rundzie</label>
+          <input type="number" id="question-limit" min="1" max="500" value="10" />
+        </div>
+        <div>
+          <label for="game-mode">Tryb gry</label>
+          <select id="game-mode">
+            <option value="training">Trening z wyjaśnieniem (z podpowiedziami)</option>
+            <option value="timed">Symulacja turniejowa (20 sek., bez podpowiedzi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn" id="btn-start-quiz">▶ Rozpocznij rundę</button>
+        <button class="btn btn-secondary" id="btn-retry-saved-wrong">🔁 Powtórz zapisane błędne (<span id="btn-wrong-num">0</span>)</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="card hidden">
+      <div class="quiz-meta">
+        <div>
+          <span class="pill pill-cat" id="q-category">Kategoria</span>
+          <span class="pill pill-diff" id="q-difficulty">Trudność</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-hint hidden" id="btn-use-hint">💡 Podpowiedź</button>
+          <span id="q-progress" style="color:var(--muted); font-weight:600;">Pytanie 1 / 10</span>
+          <div id="q-timer" class="timer-box hidden">20s</div>
+        </div>
+      </div>
+
+      <div class="question-text" id="q-text">Treść pytania</div>
+      <div id="q-hint-banner" class="hint-banner hidden"></div>
+      <div id="q-options" class="options-list"></div>
+
+      <div id="q-open-wrap" class="open-answer-row hidden">
+        <input type="text" id="q-open-input" placeholder="Wpisz odpowiedź (np. nazwisko lub klub)..." autocomplete="off" />
+        <button class="btn" id="btn-submit-open">Sprawdź</button>
+      </div>
+
+      <div id="q-feedback" class="feedback-box hidden">
+        <div class="feedback-title" id="fb-title">Poprawna odpowiedź!</div>
+        <div id="fb-correct-ans" style="margin-bottom:4px;"></div>
+        <div id="fb-explanation" style="color:var(--muted); font-size:0.92rem;"></div>
+      </div>
+
+      <div class="btn-group" style="justify-content: space-between; margin-top: 20px;">
+        <button class="btn btn-secondary" id="btn-quit-quiz">Zakończ rundę</button>
+        <button class="btn hidden" id="btn-next-question">Następne pytanie ➔</button>
+      </div>
+    </section>
+
+    <section id="summary-screen" class="card hidden">
+      <h2>Podsumowanie rundy</h2>
+      <div class="score-hero">
+        <div class="big-num" id="sum-score">0 / 0</div>
+        <p id="sum-percent" style="color:var(--muted); margin-top:4px;">Skuteczność: 0%</p>
+      </div>
+
+      <div id="mistakes-container"></div>
+
+      <div class="btn-group">
+        <button class="btn hidden" id="btn-retry-round-mistakes">🔁 Powtórz błędy z tej rundy</button>
+        <button class="btn btn-secondary" id="btn-back-setup">Wróć do ustawień</button>
+      </div>
+    </section>
+
+    <section id="tab-import" class="card hidden">
+      <h2>Dodaj pytania w formacie JSON</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
+        Wklej tablicę obiektów JSON. Duplikaty o tym samym numerze <code>id</code> zostaną automatycznie zaktualizowane bez dublowania. Twoja obecna baza w przeglądarce pozostaje zachowana.
+      </p>
+      <textarea id="json-input" placeholder='[ { "id": 176, "rozgrywki": "Ekstraklasa", ... } ]'></textarea>
+
+      <div class="btn-group">
+        <button class="btn" id="btn-import-merge">➕ Dodaj / Scal z bazą</button>
+        <button class="btn btn-secondary" id="btn-export-json">📋 Kopiuj całą bazę JSON</button>
+        <button class="btn btn-secondary" id="btn-download-json">💾 Pobierz plik .json</button>
+        <button class="btn btn-danger" id="btn-reset-db">🗑 Przywróć bazę startową</button>
+      </div>
+      <div id="import-status" class="msg-status"></div>
+    </section>
+
+    <section id="tab-stats" class="card hidden">
+      <h2>Skuteczność według kategorii</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Kategoria / Rozgrywki</th>
+              <th>Pytań w bazie</th>
+              <th>Udzielone odpowiedzi</th>
+              <th>Poprawne</th>
+              <th>Skuteczność</th>
+            </tr>
+          </thead>
+          <tbody id="stats-tbody"></tbody>
+        </table>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-danger" id="btn-clear-stats">Wyzeruj statystyki</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DEFAULT_QUESTIONS = [
+      {
+        id: 1,
+        rozgrywki: "Mistrzostwa Świata",
+        typ_pytania: "otwarte_krotkie",
+        trudnosc: "trudny",
+        pytanie: "Który piłkarz jako jedyny w historii strzelił gola w pięciu różnych edycjach Mistrzostw Świata (od 2006 do 2022 roku)?",
+        opcje: [],
+        poprawna_odpowiedz: "Cristiano Ronaldo",
+        wyjasnienie: "Cristiano Ronaldo wpisał się na listę strzelców na mundialach w 2006, 2010, 2014, 2018 oraz 2022 roku."
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      DB: "football_quiz_db_v1",
+      WRONG: "football_quiz_wrong_ids_v1",
+      STATS: "football_quiz_stats_v1",
+      THEME: "football_quiz_theme_v1"
+    };
+
+    let questionBank = [];
+    let wrongIds = new Set();
+    let categoryStats = {};
+    let currentRound = [];
+    let currentIndex = 0;
+    let roundScore = 0;
+    let roundMistakes = [];
+    let timerInterval = null;
+    let timeLeft = 20;
+    let questionAnswered = false;
+    let hintUsedForQuestion = false;
+
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-theme", isLight);
+      const btn = document.getElementById("btn-toggle-theme");
+      if (btn) {
+        btn.textContent = isLight ? "🌙 Nocny stadion" : "☀️ Dzień na murawie";
+      }
+      localStorage.setItem(STORAGE_KEYS.THEME, isLight ? "light" : "dark");
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      applyTheme(savedTheme === "light" ? "light" : "dark");
+    }
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, "")
+        .trim();
+    }
+
+    function buildFirstLetterHint(answer) {
+      const trimmed = String(answer || "").trim();
+      if (!trimmed) return "Brak podpowiedzi dla tego hasła.";
+      const firstChar = trimmed.charAt(0).toUpperCase();
+      return `Pierwsza litera odpowiedzi to: „${firstChar}” (długość hasła: ${trimmed.length} znaków).`;
+    }
+
+    function loadState() {
+      initTheme();
+
+      try {
+        const savedDb = localStorage.getItem(STORAGE_KEYS.DB);
+        questionBank = savedDb ? JSON.parse(savedDb) : [...DEFAULT_QUESTIONS];
+        if (!Array.isArray(questionBank) || questionBank.length === 0) {
+          questionBank = [...DEFAULT_QUESTIONS];
+        }
+      } catch (e) {
+        questionBank = [...DEFAULT_QUESTIONS];
+      }
+
+      try {
+        const savedWrong = localStorage.getItem(STORAGE_KEYS.WRONG);
+        wrongIds = new Set(savedWrong ? JSON.parse(savedWrong) : []);
+      } catch (e) {
+        wrongIds = new Set();
+      }
+
+      try {
+        const savedStats = localStorage.getItem(STORAGE_KEYS.STATS);
+        categoryStats = savedStats ? JSON.parse(savedStats) : {};
+      } catch (e) {
+        categoryStats = {};
+      }
+
+      saveState();
+      refreshUI();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.DB, JSON.stringify(questionBank));
+      localStorage.setItem(STORAGE_KEYS.WRONG, JSON.stringify([...wrongIds]));
+      localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(categoryStats));
+    }
+
+    function refreshUI() {
+      document.getElementById("total-count").textContent = questionBank.length;
+      document.getElementById("wrong-count").textContent = wrongIds.size;
+      document.getElementById("btn-wrong-num").textContent = wrongIds.size;
+
+      const selectCat = document.getElementById("filter-category");
+      const prevVal = selectCat.value;
+      const categories = [...new Set(questionBank.map(q => q.rozgrywki).filter(Boolean))].sort();
+
+      selectCat.innerHTML = `<option value="ALL">Wszystkie kategorie (${questionBank.length})</option>`;
+      categories.forEach(cat => {
+        const count = questionBank.filter(q => q.rozgrywki === cat).length;
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${cat} (${count})`;
+        selectCat.appendChild(opt);
+      });
+      if (categories.includes(prevVal)) {
+        selectCat.value = prevVal;
+      }
+
+      renderStatsTable();
+    }
+
+    function renderStatsTable() {
+      const tbody = document.getElementById("stats-tbody");
+      tbody.innerHTML = "";
+      const categories = [...new Set([
+        ...questionBank.map(q => q.rozgrywki),
+        ...Object.keys(categoryStats)
+      ])].filter(Boolean).sort();
+
+      categories.forEach(cat => {
+        const poolCount = questionBank.filter(q => q.rozgrywki === cat).length;
+        const st = categoryStats[cat] || { answered: 0, correct: 0 };
+        const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) + "%" : "—";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td>${poolCount}</td>
+          <td>${st.answered}</td>
+          <td>${st.correct}</td>
+          <td>${pct}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("btn-toggle-theme").addEventListener("click", () => {
+      const isCurrentlyLight = document.body.classList.contains("light-theme");
+      applyTheme(isCurrentlyLight ? "dark" : "light");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopTimer();
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const target = btn.dataset.tab;
+        ["tab-setup", "tab-import", "tab-stats", "quiz-screen", "summary-screen"].forEach(id => {
+          document.getElementById(id).classList.add("hidden");
+        });
+        document.getElementById(`tab-${target}`).classList.remove("hidden");
+        refreshUI();
+      });
+    });
+
+    document.getElementById("btn-import-merge").addEventListener("click", () => {
+      const raw = document.getElementById("json-input").value.trim();
+      const statusEl = document.getElementById("import-status");
+      if (!raw) {
+        statusEl.style.color = "var(--danger-text)";
+        statusEl.textContent = "Wklej najpierw kod JSON z pytaniami.";
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          throw new Error("JSON musi być tablicą obiektów [ ... ].");
+        }
+
+        let added = 0;
+        let updated = 0;
+        const mapById = new Map(questionBank.map(q => [q.id, q]));
+
+        parsed.forEach((item, idx) => {
+          if (!item.pytanie || !item.poprawna_odpowiedz) return;
+          const normalizedItem = {
+            id: item.id ?? (Date.now() + idx),
+            rozgrywki: item.rozgrywki || "Inne",
+            typ_pytania: item.typ_pytania || (Array.isArray(item.opcje) && item.opcje.length > 0 ? "zamkniete_abcd" : "otwarte_krotkie"),
+            trudnosc: item.trudnosc || "trudny",
+            pytanie: item.pytanie,
+            opcje: Array.isArray(item.opcje) ? item.opcje : [],
+            poprawna_odpowiedz: String(item.poprawna_odpowiedz),
+            wyjasnienie: item.wyjasnienie || ""
+          };
+
+          if (mapById.has(normalizedItem.id)) {
+            updated++;
+          } else {
+            added++;
+          }
+          mapById.set(normalizedItem.id, normalizedItem);
+        });
+
+        questionBank = [...mapById.values()].sort((a, b) => (a.id || 0) - (b.id || 0));
+        saveState();
+        refreshUI();
+
+        statusEl.style.color = "var(--success-text)";
+        statusEl.textContent = `Gotowe! Dodano nowych pytań: ${added}, zaktualizowano: ${updated}. Łącznie w bazie: ${questionBank.length}.`;
+        document.getElementById("json-input").value = "";
+      } catch (err) {
+        statusEl.style.color = "var(--danger-text)";
+        statusEl.textContent = `Błąd parsowania JSON: ${err.message}`;
+      }
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const jsonStr = JSON.stringify(questionBank, null, 2);
+      navigator.clipboard.writeText(jsonStr).then(() => {
+        const statusEl = document.getElementById("import-status");
+        statusEl.style.color = "var(--success-text)";
+        statusEl.textContent = `Skopiowano całą bazę (${questionBank.length} pytań) do schowka!`;
+      });
+    });
+
+    document.getElementById("btn-download-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(questionBank, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "baza_pytan_pilkarskich.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-reset-db").addEventListener("click", () => {
+      if (confirm("Czy na pewno przywrócić domyślną bazę startową?")) {
+        questionBank = [...DEFAULT_QUESTIONS];
+        wrongIds.clear();
+        saveState();
+        refreshUI();
+        const statusEl = document.getElementById("import-status");
+        statusEl.style.color = "var(--warning-text)";
+        statusEl.textContent = "Przywrócono domyślną bazę startową.";
+      }
+    });
+
+    document.getElementById("btn-clear-stats").addEventListener("click", () => {
+      if (confirm("Wyzerować wszystkie zapisane statystyki kategorii?")) {
+        categoryStats = {};
+        saveState();
+        refreshUI();
+      }
+    });
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuizWithPool(pool) {
+      if (!pool || pool.length === 0) {
+        alert("Brak pytań spełniających wybrane kryteria!");
+        return;
+      }
+
+      const limit = Math.max(1, parseInt(document.getElementById("question-limit").value, 10) || 10);
+      currentRound = shuffle(pool).slice(0, limit);
+      currentIndex = 0;
+      roundScore = 0;
+      roundMistakes = [];
+
+      document.getElementById("tab-setup").classList.add("hidden");
+      document.getElementById("summary-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    document.getElementById("btn-start-quiz").addEventListener("click", () => {
+      const cat = document.getElementById("filter-category").value;
+      const diff = document.getElementById("filter-difficulty").value;
+
+      const filtered = questionBank.filter(q => {
+        const matchCat = cat === "ALL" || q.rozgrywki === cat;
+        const matchDiff = diff === "ALL" || q.trudnosc === diff;
+        return matchCat && matchDiff;
+      });
+
+      startQuizWithPool(filtered);
+    });
+
+    document.getElementById("btn-retry-saved-wrong").addEventListener("click", () => {
+      const wrongPool = questionBank.filter(q => wrongIds.has(q.id));
+      if (wrongPool.length === 0) {
+        alert("Nie masz zapisanych błędnych odpowiedzi do powtórki!");
+        return;
+      }
+      startQuizWithPool(wrongPool);
+    });
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      const mode = document.getElementById("game-mode").value;
+      const timerEl = document.getElementById("q-timer");
+
+      if (mode !== "timed") {
+        timerEl.classList.add("hidden");
+        return;
+      }
+
+      timeLeft = 20;
+      timerEl.textContent = `${timeLeft}s`;
+      timerEl.classList.remove("hidden", "urgent");
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = `${timeLeft}s`;
+        if (timeLeft <= 5) {
+          timerEl.classList.add("urgent");
+        }
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleAnswer("(Brak odpowiedzi — koniec czasu)", true);
+        }
+      }, 1000);
+    }
+
+    // Obsługa podpowiedzi w trybie treningu
+    document.getElementById("btn-use-hint").addEventListener("click", () => {
+      if (questionAnswered || hintUsedForQuestion) return;
+      const mode = document.getElementById("game-mode").value;
+      if (mode !== "training") return;
+
+      const q = currentRound[currentIndex];
+      const isClosed = q.opcje && q.opcje.length > 0;
+      const hintBanner = document.getElementById("q-hint-banner");
+      const hintBtn = document.getElementById("btn-use-hint");
+
+      hintUsedForQuestion = true;
+      hintBtn.disabled = true;
+
+      if (isClosed) {
+        const allOptionBtns = [...document.querySelectorAll("#q-options .option-btn")];
+        const wrongBtns = allOptionBtns.filter(btn => btn.textContent !== q.poprawna_odpowiedz);
+        const toEliminate = shuffle(wrongBtns).slice(0, 2);
+
+        toEliminate.forEach(btn => {
+          btn.disabled = true;
+          btn.classList.add("eliminated");
+        });
+
+        hintBanner.textContent = "💡 Podpowiedź 50/50: odrzucono dwie błędne odpowiedzi.";
+        hintBanner.classList.remove("hidden");
+      } else {
+        hintBanner.textContent = `💡 ${buildFirstLetterHint(q.poprawna_odpowiedz)}`;
+        hintBanner.classList.remove("hidden");
+        const openInput = document.getElementById("q-open-input");
+        if (openInput && !openInput.value) {
+          openInput.placeholder = `Zaczyna się na „${String(q.poprawna_odpowiedz).trim().charAt(0).toUpperCase()}”...`;
+        }
+      }
+    });
+
+    function renderQuestion() {
+      questionAnswered = false;
+      hintUsedForQuestion = false;
+      const q = currentRound[currentIndex];
+      const mode = document.getElementById("game-mode").value;
+
+      document.getElementById("q-category").textContent = q.rozgrywki;
+      document.getElementById("q-difficulty").textContent = q.trudnosc;
+      document.getElementById("q-progress").textContent = `Pytanie ${currentIndex + 1} / ${currentRound.length}`;
+      document.getElementById("q-text").textContent = q.pytanie;
+
+      const hintBtn = document.getElementById("btn-use-hint");
+      const hintBanner = document.getElementById("q-hint-banner");
+      hintBanner.classList.add("hidden");
+      hintBanner.textContent = "";
+
+      if (mode === "training") {
+        hintBtn.classList.remove("hidden");
+        hintBtn.disabled = false;
+      } else {
+        hintBtn.classList.add("hidden");
+        hintBtn.disabled = true;
+      }
+
+      const optionsDiv = document.getElementById("q-options");
+      const openWrap = document.getElementById("q-open-wrap");
+      const openInput = document.getElementById("q-open-input");
+      const feedbackBox = document.getElementById("q-feedback");
+      const nextBtn = document.getElementById("btn-next-question");
+
+      optionsDiv.innerHTML = "";
+      feedbackBox.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+      openInput.value = "";
+      openInput.placeholder = "Wpisz odpowiedź (np. nazwisko lub klub)...";
+      openInput.disabled = false;
+      document.getElementById("btn-submit-open").disabled = false;
+
+      if (q.opcje && q.opcje.length > 0) {
+        openWrap.classList.add("hidden");
+        optionsDiv.classList.remove("hidden");
+
+        q.opcje.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => handleAnswer(opt, false, btn));
+          optionsDiv.appendChild(btn);
+        });
+      } else {
+        optionsDiv.classList.add("hidden");
+        openWrap.classList.remove("hidden");
+        setTimeout(() => openInput.focus(), 50);
+      }
+
+      startTimer();
+    }
+
+    document.getElementById("btn-submit-open").addEventListener("click", () => {
+      const val = document.getElementById("q-open-input").value.trim();
+      if (!val) return;
+      handleAnswer(val, false);
+    });
+
+    document.getElementById("q-open-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btn-submit-open").click();
+      }
+    });
+
+    function handleAnswer(userAnswer, isTimeout = false, clickedBtn = null) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+      stopTimer();
+      document.getElementById("btn-use-hint").disabled = true;
+
+      const q = currentRound[currentIndex];
+      const isClosed = q.opcje && q.opcje.length > 0;
+
+      let isCorrect = false;
+      if (!isTimeout) {
+        if (isClosed) {
+          isCorrect = userAnswer === q.poprawna_odpowiedz;
+        } else {
+          const normUser = normalizeText(userAnswer);
+          const normCorrect = normalizeText(q.poprawna_odpowiedz);
+          isCorrect = normUser === normCorrect || (normUser.length >= 4 && normCorrect.includes(normUser));
+        }
+      }
+
+      if (!categoryStats[q.rozgrywki]) {
+        categoryStats[q.rozgrywki] = { answered: 0, correct: 0 };
+      }
+      categoryStats[q.rozgrywki].answered++;
+
+      if (isCorrect) {
+        roundScore++;
+        categoryStats[q.rozgrywki].correct++;
+        wrongIds.delete(q.id);
+      } else {
+        wrongIds.add(q.id);
+        roundMistakes.push({
+          question: q,
+          userAnswer: userAnswer
+        });
+      }
+      saveState();
+
+      if (isClosed) {
+        document.querySelectorAll("#q-options .option-btn").forEach(btn => {
+          btn.disabled = true;
+          if (btn.textContent === q.poprawna_odpowiedz) {
+            btn.classList.add("correct");
+          } else if (btn === clickedBtn && !isCorrect) {
+            btn.classList.add("wrong");
+          }
+        });
+      } else {
+        document.getElementById("q-open-input").disabled = true;
+        document.getElementById("btn-submit-open").disabled = true;
+      }
+
+      const feedbackBox = document.getElementById("q-feedback");
+      const fbTitle = document.getElementById("fb-title");
+      const fbAns = document.getElementById("fb-correct-ans");
+      const fbExp = document.getElementById("fb-explanation");
+
+      feedbackBox.classList.remove("hidden", "wrong");
+      if (isCorrect) {
+        fbTitle.textContent = "✅ Brawo! Poprawna odpowiedź.";
+        fbTitle.style.color = "var(--success-text)";
+      } else {
+        feedbackBox.classList.add("wrong");
+        fbTitle.textContent = isTimeout ? "⏰ Koniec czasu!" : "❌ Błędna odpowiedź.";
+        fbTitle.style.color = "var(--danger-text)";
+      }
+
+      fbAns.innerHTML = `Poprawna odpowiedź: <strong>${q.poprawna_odpowiedz}</strong>`;
+      fbExp.textContent = q.wyjasnienie || "";
+
+      const nextBtn = document.getElementById("btn-next-question");
+      nextBtn.textContent = currentIndex + 1 < currentRound.length ? "Następne pytanie ➔" : "Zobacz podsumowanie 🏁";
+      nextBtn.classList.remove("hidden");
+    }
+
+    document.getElementById("btn-next-question").addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < currentRound.length) {
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    document.getElementById("btn-quit-quiz").addEventListener("click", () => {
+      stopTimer();
+      showSummary();
+    });
+
+    function showSummary() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("summary-screen").classList.remove("hidden");
+
+      const totalAnswered = currentIndex + (questionAnswered ? 1 : 0);
+      const denom = Math.max(1, totalAnswered);
+      const pct = Math.round((roundScore / denom) * 100);
+
+      document.getElementById("sum-score").textContent = `${roundScore} / ${denom}`;
+      document.getElementById("sum-percent").textContent = `Skuteczność w tej rundzie: ${pct}%`;
+
+      const mistakesDiv = document.getElementById("mistakes-container");
+      const retryRoundBtn = document.getElementById("btn-retry-round-mistakes");
+
+      if (roundMistakes.length === 0) {
+        mistakesDiv.innerHTML = `<p style="color:var(--success-text); font-weight:600; margin-bottom:14px;">Bezbłędna runda! Żadnych pomyłek do poprawy.</p>`;
+        retryRoundBtn.classList.add("hidden");
+      } else {
+        retryRoundBtn.classList.remove("hidden");
+        mistakesDiv.innerHTML = `<h3 style="margin-bottom:12px; font-size:1.05rem;">Lista błędów (${roundMistakes.length}):</h3>`;
+
+        roundMistakes.forEach(m => {
+          const item = document.createElement("div");
+          item.className = "mistake-item";
+          item.innerHTML = `
+            <p><strong>[${m.question.rozgrywki}]</strong> ${m.question.pytanie}</p>
+            <p style="color:var(--danger-text);">Twoja odpowiedź: ${m.userAnswer}</p>
+            <p style="color:var(--success-text);">Poprawna odpowiedź: <strong>${m.question.poprawna_odpowiedz}</strong></p>
+            ${m.question.wyjasnienie ? `<p style="color:var(--muted); font-size:0.86rem;">${m.question.wyjasnienie}</p>` : ""}
+          `;
+          mistakesDiv.appendChild(item);
+        });
+      }
+
+      refreshUI();
+    }
+
+    document.getElementById("btn-retry-round-mistakes").addEventListener("click", () => {
+      const pool = roundMistakes.map(m => m.question);
+      startQuizWithPool(pool);
+    });
+
+    document.getElementById("btn-back-setup").addEventListener("click", () => {
+      document.getElementById("summary-screen").classList.add("hidden");
+      document.getElementById("tab-setup").classList.remove("hidden");
+      refreshUI();
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
