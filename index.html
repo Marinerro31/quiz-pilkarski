@@ -70,7 +70,7 @@
       --border: rgba(5, 150, 105, 0.22);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -640,34 +640,53 @@
   </div>
 
   <script>
-async function initQuizApp() {
+async function syncQuestionBankFromFile() {
+  const statusEl = document.getElementById("quiz-status");
   const url = `./baza_pytan.json?v=${Date.now()}`;
+
   try {
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const data = await res.json();
     const list = Array.isArray(data) ? data : (data.pytania || data.questions || []);
-
     if (!Array.isArray(list) || list.length === 0) {
-      throw new Error("Brak tablicy pytań w JSON");
+      throw new Error("Pusta lub niepoprawna tablica JSON.");
     }
 
-    // Podmień tutaj swoją główną zmienną z pytaniami:
-    window.pytania = list;
+    // Scal z zachowaniem struktury aplikacji i nadpisz cache w localStorage
+    const mapById = new Map(questionBank.map(q => [q.id, q]));
+    list.forEach((item, idx) => {
+      if (!item || !item.pytanie || !item.poprawna_odpowiedz) return;
+      const normalized = {
+        id: item.id ?? (Date.now() + idx),
+        rozgrywki: item.rozgrywki || "Inne",
+        typ_pytania: item.typ_pytania || (Array.isArray(item.opcje) && item.opcje.length > 0 ? "zamkniete_abcd" : "otwarte_krotkie"),
+        trudnosc: item.trudnosc || "trudny",
+        pytanie: item.pytanie,
+        opcje: Array.isArray(item.opcje) ? item.opcje : [],
+        poprawna_odpowiedz: String(item.poprawna_odpowiedz),
+        wyjasnienie: item.wyjasnienie || ""
+      };
+      mapById.set(normalized.id, normalized);
+    });
 
-    console.log("Wczytano pytań:", list.length);
-    if (typeof renderQuiz === "function") renderQuiz(list);
+    questionBank = [...mapById.values()].sort((a, b) => (a.id || 0) - (b.id || 0));
+    saveState();
+    refreshUI();
+    if (statusEl) statusEl.textContent = "";
   } catch (err) {
-    console.error("Błąd ładowania bazy:", err);
-    const box = document.getElementById("quiz-status") || document.body;
-    const msg = document.createElement("p");
-    msg.textContent = `Nie udało się wczytać pełnej bazy: ${err.message}`;
-    box.prepend(msg);
+    console.error("Błąd ładowania baza_pytan.json:", err);
+    if (statusEl) {
+      statusEl.textContent = `Nie udało się pobrać baza_pytan.json (${err.message}) — używana baza lokalna.`;
+    }
   }
 }
 
-document.addEventListener("DOMContentLoaded", initQuizApp);
+document.addEventListener("DOMContentLoaded", async () => {
+  loadState();
+  await syncQuestionBankFromFile();
+});
     
     const DEFAULT_QUESTIONS = [
       {
@@ -1258,7 +1277,6 @@ document.addEventListener("DOMContentLoaded", initQuizApp);
       refreshUI();
     });
 
-    loadState();
   </script>
 <div id="quiz-status"></div>
 <script>
@@ -1294,6 +1312,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 </script>
-</body>
 </body>
 </html>
