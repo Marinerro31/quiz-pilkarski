@@ -640,6 +640,35 @@
   </div>
 
   <script>
+async function initQuizApp() {
+  const url = `./baza_pytan.json?v=${Date.now()}`;
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.pytania || data.questions || []);
+
+    if (!Array.isArray(list) || list.length === 0) {
+      throw new Error("Brak tablicy pytań w JSON");
+    }
+
+    // Podmień tutaj swoją główną zmienną z pytaniami:
+    window.pytania = list;
+
+    console.log("Wczytano pytań:", list.length);
+    if (typeof renderQuiz === "function") renderQuiz(list);
+  } catch (err) {
+    console.error("Błąd ładowania bazy:", err);
+    const box = document.getElementById("quiz-status") || document.body;
+    const msg = document.createElement("p");
+    msg.textContent = `Nie udało się wczytać pełnej bazy: ${err.message}`;
+    box.prepend(msg);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", initQuizApp);
+    
     const DEFAULT_QUESTIONS = [
       {
         id: 1,
