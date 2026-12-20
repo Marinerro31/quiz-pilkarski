@@ -1279,38 +1279,5 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   </script>
 <div id="quiz-status"></div>
-<script>
-const QUIZ_DB_VERSION = "2026-12-20-1";
-
-async function loadQuizDb() {
-  const statusEl = document.getElementById("quiz-status");
-  try {
-    const res = await fetch(`./baza_pytan.json?v=${encodeURIComponent(QUIZ_DB_VERSION)}`, {
-      cache: "no-store"
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    const data = await res.json();
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error("Pusta lub niepoprawna tablica JSON");
-    }
-    if (statusEl) statusEl.textContent = "";
-    return data;
-  } catch (err) {
-    if (statusEl) {
-      statusEl.textContent = `Błąd bazy: ${err.message} (sprawdź baza_pytan.json)`;
-    }
-    return [];
-  }
-}
-
-document.addEventListener("DOMContentLoaded", async () => {
-  const loaded = await loadQuizDb();
-  if (loaded.length > 0) {
-    window.questions = loaded; // podepnij pod swoją zmienną pytań
-    if (typeof initQuiz === "function") initQuiz();
-  }
-});
-</script>
 </body>
 </html>
